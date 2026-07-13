@@ -191,8 +191,8 @@ s = slides[3]
 feats = [
     ("Intent from the money trail", "NLP over transaction narrations flags builder tokens, dealer down-payments, competitor EMIs, tuition and salary hikes as in-market signals."),
     ("True-income estimator", "Income inferred from salary + recurring inflows, with a confidence band and a declared-vs-actual delta for prudent underwriting."),
-    ("Propensity × Intent × Capacity score", "A transparent 0–100 score per customer × product, ranking the whole base for a fixed contact budget."),
-    ("Explainable reason codes", "SHAP-style signed contributions behind every score — audit-ready for the bank and the regulator."),
+    ("Explainable Prospect Score", "A transparent 0–100 Propensity × Intent × Capacity score per customer × product, with SHAP-style reason codes — audit-ready."),
+    ("Campaign ROI Simulator", "Set a contact budget → see projected conversions, disbursals and lift vs a blanket campaign, and export the ranked call list."),
     ("FOIR guardrail", "Pre-approved amount capped at real repayment capacity; over-leveraged customers are declined, not offered."),
     ("Next-best-action + AI pitch", "Product, amount, ROI, channel, best contact window, and a Claude-generated personalized outreach message."),
 ]
@@ -287,10 +287,10 @@ text(s, Inches(0.4), Inches(4.95), Inches(9.2), Inches(0.6),
 # ===== SLIDE 10 — Snapshots =====
 s = slides[9]
 subtitle(s, "It's live and working")
-pic_fit(s, "landing.png", Inches(0.4), Inches(1.9), Inches(3.05))
-pic_fit(s, "analytics.png", Inches(5.35), Inches(1.9), Inches(3.05))
-text(s, Inches(0.4), Inches(5.05), Inches(4.8), Inches(0.3), [[("Landing — the thesis + live metrics.", 9, MUTED, False)]])
-text(s, Inches(5.35), Inches(5.05), Inches(4.3), Inches(0.3), [[("Performance — benchmark & guardrails.", 9, MUTED, False)]])
+pic_fit(s, "campaign.png", Inches(0.4), Inches(1.9), Inches(3.05))
+pic_fit(s, "landing.png", Inches(5.35), Inches(1.9), Inches(3.05))
+text(s, Inches(0.4), Inches(5.05), Inches(4.8), Inches(0.3), [[("Campaign ROI Simulator — projected conversions + call list.", 9, MUTED, False)]])
+text(s, Inches(5.35), Inches(5.05), Inches(4.3), Inches(0.3), [[("Landing — the thesis + live metrics.", 9, MUTED, False)]])
 
 # ===== SLIDE 11 — Performance / benchmarking =====
 s = slides[10]
@@ -336,7 +336,11 @@ for i, (t, u) in enumerate(links):
     y = Inches(2.5 + i*0.92)
     rect(s, Inches(0.4), y, Inches(9.2), Inches(0.78), fill=PAPER, line_color=LINE)
     text(s, Inches(0.65), y + Inches(0.12), Inches(6), Inches(0.3), [[(t, 12.5, TEAL_DK, True, DISPLAY)]])
-    text(s, Inches(0.65), y + Inches(0.44), Inches(8.8), Inches(0.3), [[(u, 11, ORANGE, True, MONO)]])
+    vtb = text(s, Inches(0.65), y + Inches(0.44), Inches(8.8), Inches(0.3), [[(u, 11, ORANGE, True, MONO)]])
+    # make real URLs clickable hyperlinks
+    if u.startswith("http"):
+        run = vtb.text_frame.paragraphs[0].runs[0]
+        run.hyperlink.address = u
 
 # ===== SLIDE 14 — Worked example (spare slide) =====
 s = slides[13]
