@@ -331,7 +331,7 @@ for i, (t, d) in enumerate(future):
 s = slides[12]
 links = [("GitHub — Public Repository", "https://github.com/fahad2310/Prospect-Assist-AI"),
          ("Demo Video (3 minutes)", "[ paste video URL ]"),
-         ("Final Product — Live App", "[ paste Vercel URL ]")]
+         ("Final Product — Live App", "https://prospect-assist-ai-theta.vercel.app")]
 for i, (t, u) in enumerate(links):
     y = Inches(2.5 + i*0.92)
     rect(s, Inches(0.4), y, Inches(9.2), Inches(0.78), fill=PAPER, line_color=LINE)
