@@ -101,7 +101,7 @@ function buildTransactions(c: Omit<Customer, "transactions" | "scores" | "topPro
 
 function makeCustomer(i: number): Customer {
   const segment = pick(SEGMENTS);
-  const gender = chance(0.5) ? "M" : "F";
+  const gender: "M" | "F" = chance(0.5) ? "M" : "F";
   const age = randInt(24, 58);
   const incomeBase = segment === "Professional" ? 130000 : segment === "Self-Employed" ? 110000 : 85000;
   const trueIncome = Math.max(25000, Math.round(gauss(incomeBase, incomeBase * 0.45)));
@@ -149,7 +149,7 @@ function convertProb(topScore: number): number {
 function buildBenchmark(customers: Customer[]): Benchmark {
   const ranked = [...customers].sort((a, b) => b.topScore - a.topScore);
   const n = ranked.length;
-  const labels = ranked.map((c) => c.scores[c.topProduct].convertLabel);
+  const labels: number[] = ranked.map((c) => c.scores[c.topProduct].convertLabel);
   const totalConv = labels.reduce((a, b) => a + b, 0);
   const baseConversion = totalConv / n;
 

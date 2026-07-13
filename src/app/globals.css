@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ProspectIQ design system — IDBI forest + ember on cool paper. Ledger-mono data voice. */
+@theme {
+  --color-ink: #0a1f1a;
+  --color-ink-soft: #35463f;
+  --color-forest: #02684f;
+  --color-forest-bright: #03976f;
+  --color-forest-dim: #0d3b30;
+  --color-ember: #ff4d01;
+  --color-ember-soft: #ff7a41;
+  --color-paper: #f5f7f5;
+  --color-card: #ffffff;
+  --color-line: #e2e7e3;
+  --color-muted: #7b8a83;
+
+  /* score bands */
+  --color-hot: #02684f;
+  --color-warm: #52a67f;
+  --color-cool: #d9a441;
+  --color-cold: #b7c0ba;
+
+  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-sans), "Inter", sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
+
+  --radius: 14px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+/* numeric data reads as a ledger */
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+/* intent pulse — the signature: a signal surfacing from the ledger noise */
+@keyframes signal-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 77, 1, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(255, 77, 1, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 77, 1, 0); }
+}
+.signal-dot {
+  animation: signal-pulse 2.2s infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* thin custom scrollbar for the ledger */
+.ledger-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.ledger-scroll::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 8px; }
