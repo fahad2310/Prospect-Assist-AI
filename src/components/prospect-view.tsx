@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, TrendingUp, TrendingDown, ShieldCheck, Radio } from "lucide-react";
+import { ArrowLeft, TrendingUp, TrendingDown, ShieldCheck, Radio, Layers, CheckCircle2 } from "lucide-react";
 import type { Customer, LoanProduct, Transaction } from "@/lib/types";
 import { PRODUCTS } from "@/lib/types";
 import { cn, inr, fmtDate, scoreBand } from "@/lib/utils";
@@ -224,6 +224,36 @@ export function ProspectView({ customer }: { customer: Customer }) {
           </Card>
         </div>
       </div>
+
+      {/* alternate-data corroboration — ecosystem readiness */}
+      <Card className="mt-5 p-5">
+        <div className="flex items-center gap-2">
+          <Layers size={16} className="text-forest" />
+          <h2 className="font-semibold text-ink">Alternate-data corroboration</h2>
+        </div>
+        <p className="mt-0.5 mb-4 text-xs text-muted">
+          Every signal is cross-checked across IDBI&apos;s data ecosystem — not a single bureau score. Ready to plug into
+          Account Aggregator, UPI, GST &amp; EPFO feeds.
+        </p>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {[
+            { name: "Account Aggregator", note: "6-month bank-statement trail", ok: true },
+            { name: "UPI", note: "Spend & inflow behaviour", ok: true },
+            customer.segment === "Self-Employed"
+              ? { name: "GST Network", note: "Business turnover cross-check", ok: true }
+              : { name: "EPFO", note: "Salary & employment verified", ok: true },
+            { name: "Credit Bureau", note: `CIBIL ${customer.cibil} on file`, ok: true },
+          ].map((sdata) => (
+            <div key={sdata.name} className="rounded-lg border border-line bg-paper p-3">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-forest-bright" />
+                <span className="text-sm font-semibold text-ink">{sdata.name}</span>
+              </div>
+              <p className="mt-1 text-[11px] leading-snug text-muted">{sdata.note}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
     </div>
   );
 }

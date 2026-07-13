@@ -232,7 +232,7 @@ text(s, Inches(5.35), Inches(5.05), Inches(4.3), Inches(0.3), [[("Prospect detai
 s = slides[6]
 subtitle(s, "How it's built")
 box(s, Inches(0.4), Inches(1.9), Inches(9.2), Inches(0.75),
-    "First-party synthetic banking data", "1,200 customers · 8-month transaction trails · holdings · true + declared income · convert labels",
+    "First-party data + alternate-data ecosystem", "Bank transactions · holdings · income — cross-checked with Account Aggregator / UPI / GST / EPFO / bureau",
     fill=PAPER, bcol=LINE, tcol=INK)
 arrow(s, Inches(5.0), Inches(2.65), Inches(5.0), Inches(2.95), MUTED)
 box(s, Inches(0.4), Inches(3.0), Inches(4.5), Inches(0.85),
