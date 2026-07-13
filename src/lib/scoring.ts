@@ -111,21 +111,29 @@ export function scoreProduct(c: Customer, product: LoanProduct, signals: IntentS
   const { score: propensity, reasons: pReasons } = propensityScore(c, product);
   const intent = intentScoreForProduct(signals, product);
 
-  // capacity: how much room after existing obligations
-  const disposable = Math.max(0, inferredIncome * MAX_FOIR - existingEmi);
+  // credit-tiered target FOIR: better credit is offered a higher debt-to-income ceiling.
+  // 0.35 at CIBIL 650 → up to the 0.50 cap at CIBIL 830.
+  const targetFoir = Math.min(MAX_FOIR, 0.35 + ((c.cibil - 650) / 180) * 0.15);
+  const existingFoir = inferredIncome > 0 ? existingEmi / inferredIncome : 1;
+
   const tenure = Math.min(meta.maxTenureMonths, product === "home" ? 240 : product === "mortgage" ? 144 : 48);
   const roi = Number((meta.baseRoi + (c.cibil < 720 ? 1.2 : c.cibil > 780 ? -0.4 : 0)).toFixed(1));
+
+  // room to lend up to the target FOIR after existing obligations
+  const disposable = Math.max(0, inferredIncome * targetFoir - existingEmi);
   const preApprovedAmount = Math.max(0, Math.round(principalFromEmi(disposable, roi, tenure) / 10000) * 10000);
-  const capacityRatio = inferredIncome > 0 ? disposable / (inferredIncome * MAX_FOIR) : 0;
+  const expectedEmi = preApprovedAmount > 0 ? Math.round(emiFor(preApprovedAmount, roi, tenure)) : 0;
+  // FOIR at the offered amount — over-extended customers (already past cap) are declined (amount 0)
+  const foir = inferredIncome > 0
+    ? Number(((existingEmi + expectedEmi) / inferredIncome).toFixed(2))
+    : 1;
+
+  // capacity reflects headroom relative to the cap
+  const capacityRatio = inferredIncome > 0 ? Math.max(0, MAX_FOIR - existingFoir) / MAX_FOIR : 0;
   const capacity = Math.round(clamp(capacityRatio * 100));
 
-  // proposed EMI sized to pre-approved amount, FOIR after
-  const expectedEmi = Math.round(emiFor(preApprovedAmount || 1, roi, tenure));
-  const foir = inferredIncome > 0 ? Number(((existingEmi + expectedEmi) / inferredIncome).toFixed(2)) : 1;
-
-  // fuse
+  // fuse — weighted blend, no saturating multiplier
   let prospect = 0.35 * propensity + 0.4 * intent + 0.25 * capacity;
-  if (intent >= 60 && capacity >= 50) prospect *= 1.12; // in-market + able → boost
   if (capacity < 20) prospect *= 0.7; // can't repay → suppress
   const prospectScore = Math.round(clamp(prospect));
 

@@ -1,92 +1,92 @@
 {
   "generatedAt": "2026-07-13T00:00:00.000Z",
   "nCustomers": 1200,
-  "baseConversion": 0.0792,
-  "topDecileConversion": 0.4,
+  "baseConversion": 0.0817,
+  "topDecileConversion": 0.3417,
   "liftCurve": [
     {
       "decile": 1,
       "contactedPct": 10,
-      "cumConversion": 0.4,
-      "decileConversion": 0.4
+      "cumConversion": 0.3417,
+      "decileConversion": 0.3417
     },
     {
       "decile": 2,
       "contactedPct": 20,
-      "cumConversion": 0.3167,
-      "decileConversion": 0.2333
+      "cumConversion": 0.3208,
+      "decileConversion": 0.3
     },
     {
       "decile": 3,
       "contactedPct": 30,
       "cumConversion": 0.2472,
-      "decileConversion": 0.1083
+      "decileConversion": 0.1
     },
     {
       "decile": 4,
       "contactedPct": 40,
-      "cumConversion": 0.1896,
-      "decileConversion": 0.0167
+      "cumConversion": 0.1979,
+      "decileConversion": 0.05
     },
     {
       "decile": 5,
       "contactedPct": 50,
-      "cumConversion": 0.1517,
+      "cumConversion": 0.1583,
       "decileConversion": 0
     },
     {
       "decile": 6,
       "contactedPct": 60,
-      "cumConversion": 0.1278,
+      "cumConversion": 0.1333,
       "decileConversion": 0.0083
     },
     {
       "decile": 7,
       "contactedPct": 70,
-      "cumConversion": 0.1107,
-      "decileConversion": 0.0083
+      "cumConversion": 0.1143,
+      "decileConversion": 0
     },
     {
       "decile": 8,
       "contactedPct": 80,
-      "cumConversion": 0.0969,
-      "decileConversion": 0
+      "cumConversion": 0.101,
+      "decileConversion": 0.0083
     },
     {
       "decile": 9,
       "contactedPct": 90,
-      "cumConversion": 0.087,
-      "decileConversion": 0.0083
+      "cumConversion": 0.0898,
+      "decileConversion": 0
     },
     {
       "decile": 10,
       "contactedPct": 100,
-      "cumConversion": 0.0792,
+      "cumConversion": 0.0817,
       "decileConversion": 0.0083
     }
   ],
   "precisionAtK": [
     {
       "k": 50,
-      "precision": 0.4
+      "precision": 0.36
     },
     {
       "k": 100,
-      "precision": 0.41
+      "precision": 0.36
     },
     {
       "k": 200,
-      "precision": 0.345
+      "precision": 0.34
     },
     {
       "k": 500,
-      "precision": 0.182
+      "precision": 0.19
     }
   ],
   "income": {
-    "mae": 14052,
-    "mape": 0.1425,
-    "r2": 0.8159
+    "mae": 14759,
+    "mape": 0.1296,
+    "r2": 0.7635
   },
   "foirBuckets": [
     {
@@ -95,38 +95,38 @@
     },
     {
       "bucket": "30–45%",
-      "count": 0
+      "count": 861
     },
     {
       "bucket": "45–50%",
-      "count": 1200
+      "count": 246
     },
     {
       "bucket": ">50% (declined)",
-      "count": 0
+      "count": 93
     }
   ],
   "productMix": [
     {
       "product": "personal",
-      "count": 599,
-      "avgScore": 56
+      "count": 509,
+      "avgScore": 49
     },
     {
       "product": "home",
-      "count": 389,
-      "avgScore": 70
+      "count": 423,
+      "avgScore": 64
     },
     {
       "product": "auto",
-      "count": 97,
-      "avgScore": 87
+      "count": 115,
+      "avgScore": 78
     },
     {
       "product": "mortgage",
-      "count": 115,
-      "avgScore": 48
+      "count": 153,
+      "avgScore": 51
     }
   ],
-  "auc": 0.8919
+  "auc": 0.8865
 }

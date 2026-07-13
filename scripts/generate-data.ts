@@ -56,8 +56,10 @@ function buildTransactions(c: Omit<Customer, "transactions" | "scores" | "topPro
   const tx: Transaction[] = [];
   const salaried = c.segment === "Salaried" || c.segment === "Professional";
   const salaryBump = chance(0.25); // appraisal mid-window
-  const hasCompetitorEmi = chance(0.35);
-  const emiAmt = hasCompetitorEmi ? Math.round(c.trueIncome * (0.1 + rand() * 0.15)) : 0;
+  const hasCompetitorEmi = chance(0.4);
+  // most carry a modest EMI; a minority are heavily leveraged (drives real FOIR spread + declines)
+  const emiBurden = chance(0.25) ? 0.35 + rand() * 0.25 : 0.08 + rand() * 0.17;
+  const emiAmt = hasCompetitorEmi ? Math.round(c.trueIncome * emiBurden) : 0;
   const competitor = pick(COMPETITORS);
   const rent = chance(0.6) ? Math.round(c.trueIncome * (0.15 + rand() * 0.15)) : 0;
 
@@ -143,7 +145,7 @@ const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n
 // convert probability tuned so base ~5% and top decile 35%+ (steep at the top, near-zero in the middle)
 function convertProb(topScore: number): number {
   const x = topScore / 100;
-  return clamp(0.006 + 2.7 * Math.max(0, x - 0.6) ** 2, 0, 0.85);
+  return clamp(0.004 + 5.5 * Math.max(0, x - 0.56) ** 2, 0, 0.85);
 }
 
 function buildBenchmark(customers: Customer[]): Benchmark {

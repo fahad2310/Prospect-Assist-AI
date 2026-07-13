@@ -90,7 +90,8 @@ export function intentScoreForProduct(signals: IntentSignal[], product: LoanProd
   const sorted = relevant.map((s) => s.strength).sort((a, b) => b - a);
   let combined = sorted[0];
   for (let i = 1; i < sorted.length; i++) combined += sorted[i] * 0.3;
-  return Math.min(100, Math.round(combined * 100));
+  // a single strong signal tops out ~85, not 100 — leaves headroom for score spread
+  return Math.min(92, Math.round(combined * 85));
 }
 
 export const INTENT_LABELS: Record<IntentType, string> = {
