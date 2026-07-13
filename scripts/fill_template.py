@@ -113,6 +113,14 @@ def pic_fit(s, name, x, y, max_h):
     return w
 
 
+def keep_first_paragraph(shape):
+    """Remove all but the first paragraph of a text frame (drops template reference prompts)."""
+    tf = shape.text_frame
+    ps = tf.paragraphs
+    for p in ps[1:]:
+        p._p.getparent().remove(p._p)
+
+
 def set_box_text(shape, lines):
     tf = shape.text_frame; tf.clear()
     for i, segs in enumerate(lines):
@@ -130,8 +138,8 @@ s = slides[0]
 tb = [sh for sh in s.shapes if sh.has_text_frame][0]
 set_box_text(tb, [
     [("ProspectIQ", 22, TEAL_DK, True), ("  — Intent & Capacity Lead Intelligence", 13, INK, False)],
-    [("Team name:  ", 13, INK, True), ("[ Your Team Name ]", 13, ORANGE, True)],
-    [("Team leader name:  ", 13, INK, True), ("[ Team Leader Name ]", 13, ORANGE, True)],
+    [("Team name:  ", 13, INK, True), ("FlexiMasters", 13, ORANGE, True)],
+    [("Team leader name:  ", 13, INK, True), ("Aviskar Varpe", 13, ORANGE, True)],
     [("Problem Statement:  ", 13, INK, True), ("02 — Prospect Assist AI", 13, TEAL_DK, True)],
 ])
 
@@ -160,18 +168,21 @@ for i, (k, v) in enumerate([("34%", "top-decile conversion (vs 30% target)"),
     text(s, Inches(6.42), yy, Inches(3.0), Inches(0.7),
          [[(k, 22, WHITE, True, DISPLAY)], [(v, 8.8, RGBColor(0xB9,0xE2,0xDA), False, BODY)]], sp=0)
 
-# ===== SLIDE 3 — Opportunities / USP (title box is 2 lines tall → start content lower) =====
+# ===== SLIDE 3 — Opportunities / USP =====
+# strip the template's reference prompts (How different / How solves / USP) — we answer them in the cards
 s = slides[2]
+_title3 = [sh for sh in s.shapes if sh.has_text_frame and sh.text.strip().startswith("Opportunities")][0]
+keep_first_paragraph(_title3)
 cw = Inches(2.98)
-card(s, Inches(0.4), Inches(2.05), cw, Inches(1.75), "How is it different?",
+card(s, Inches(0.4), Inches(1.8), cw, Inches(1.85), "How is it different?",
      "Most teams submit a CIBIL-plus-declared-income scorecard. ProspectIQ reads the customer's own money movements for real-time intent — a signal bureaus simply don't have.")
-card(s, Inches(3.5), Inches(2.05), cw, Inches(1.75), "How it solves it",
+card(s, Inches(3.5), Inches(1.8), cw, Inches(1.85), "How it solves the problem",
      "Instead of lifting the average campaign, it ranks the whole base and works only the top decile — where propensity, intent and capacity align, pre-approved and personalized.")
-card(s, Inches(6.6), Inches(2.05), Inches(3.0), Inches(1.75), "USP", accent=True, body=
+card(s, Inches(6.6), Inches(1.8), Inches(3.0), Inches(1.85), "Our USP", accent=True, body=
      "Transaction-intent NLP + true-income estimation + FOIR guardrail + explainable reason codes + next-best-action — one engine answering BOTH halves of the problem.")
-rect(s, Inches(0.4), Inches(3.9), Inches(9.2), Inches(1.45), fill=PAPER, line_color=LINE)
-text(s, Inches(0.6), Inches(4.02), Inches(8.8), Inches(0.3), [[("WHY >30% CONVERSION IS ACHIEVABLE", 10, TEAL_DK, True, MONO)]])
-text(s, Inches(0.6), Inches(4.34), Inches(8.9), Inches(0.95),
+rect(s, Inches(0.4), Inches(3.85), Inches(9.2), Inches(1.5), fill=PAPER, line_color=LINE)
+text(s, Inches(0.6), Inches(3.98), Inches(8.8), Inches(0.3), [[("WHY >30% CONVERSION IS ACHIEVABLE", 10, TEAL_DK, True, MONO)]])
+text(s, Inches(0.6), Inches(4.3), Inches(8.9), Inches(0.95),
      [[("You don't lift the average — you ", 10.5, INK_SOFT, False), ("rank and contact only the top decile.", 10.5, INK, True),
        (" Backtested on 1,200 labeled customers: a blanket campaign converts at 8%; the top-ranked decile converts at 34% — a 4.2× lift, AUC 0.89. Every offer is sized against inferred income and capped so FOIR ≤ 50%.", 10.5, INK_SOFT, False)]], line=1.12)
 
@@ -318,7 +329,7 @@ for i, (t, d) in enumerate(future):
 
 # ===== SLIDE 13 — Links =====
 s = slides[12]
-links = [("GitHub — Public Repository", "[ paste repo URL ]"),
+links = [("GitHub — Public Repository", "https://github.com/fahad2310/Prospect-Assist-AI"),
          ("Demo Video (3 minutes)", "[ paste video URL ]"),
          ("Final Product — Live App", "[ paste Vercel URL ]")]
 for i, (t, u) in enumerate(links):
@@ -359,7 +370,7 @@ s = slides[14]
 title_ph = s.placeholders[0]; sub_ph = s.placeholders[1]
 set_box_text(title_ph, [[("The signal was always there.", 30, WHITE, True)],
                         [("ProspectIQ just reads it.", 30, WHITE, True)]])
-set_box_text(sub_ph, [[("ProspectIQ · IDBI Innovate 2026 · Track 02 — Prospect Assist AI", 13, WHITE, False)]])
+set_box_text(sub_ph, [[("Team FlexiMasters · IDBI Innovate 2026 · Track 02 — Prospect Assist AI", 13, WHITE, False)]])
 
 prs.save(OUT)
 print("saved", OUT)
