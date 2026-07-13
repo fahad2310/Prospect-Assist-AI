@@ -10,16 +10,16 @@ const shots = [
   { path: "/dashboard", name: "dashboard", full: false },
   { path: "/prospect/IDBI100009", name: "prospect", full: true },
   { path: "/analytics", name: "analytics", full: true },
+  { path: "/campaign", name: "campaign", full: false },
 ];
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 for (const s of shots) {
   await page.goto(base + s.path, { waitUntil: "networkidle" });
-  await page.waitForTimeout(900); // let charts/animations settle
+  await page.waitForTimeout(900);
   await page.screenshot({ path: `${OUT}/${s.name}.png`, fullPage: s.full });
   console.log("shot", s.name);
 }
-// a top-fold dashboard + prospect for the deck (viewport only)
 await browser.close();
 console.log("done");

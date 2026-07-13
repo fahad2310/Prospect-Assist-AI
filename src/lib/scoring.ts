@@ -169,6 +169,14 @@ export function scoreProduct(c: Customer, product: LoanProduct, signals: IntentS
   };
 }
 
+// Expected conversion probability for a prospect at a given score (0–100).
+// Single source of truth shared by the data generator's labels and the campaign simulator,
+// so projected conversions stay consistent with the benchmark.
+export function expectedConversion(scoreOutOf100: number): number {
+  const x = scoreOutOf100 / 100;
+  return Math.max(0, Math.min(0.85, 0.004 + 5.5 * Math.max(0, x - 0.56) ** 2));
+}
+
 // Score every product for a customer.
 export function scoreCustomer(c: Customer): Record<LoanProduct, ProductScore> {
   const signals = detectIntent(c.transactions);

@@ -3,6 +3,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Customer, Benchmark, LoanProduct } from "./types";
+import { expectedConversion } from "./scoring";
 
 let _customers: Customer[] | null = null;
 let _benchmark: Benchmark | null = null;
@@ -40,6 +41,7 @@ export interface CustomerSummary {
   preApprovedAmount: number;
   recommendedChannel: string;
   topIntentLabel: string | null;
+  pConvert: number; // expected conversion probability (for the campaign simulator)
 }
 
 // Lightweight rows for the dashboard table (no transaction payloads).
@@ -63,6 +65,7 @@ export function getSummaries(): CustomerSummary[] {
         preApprovedAmount: s.preApprovedAmount,
         recommendedChannel: s.recommendedChannel,
         topIntentLabel: s.intentSignals[0]?.label ?? null,
+        pConvert: expectedConversion(c.topScore),
       };
     })
     .sort((a, b) => b.topScore - a.topScore);

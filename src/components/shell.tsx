@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, Users, LineChart, Radar } from "lucide-react";
+import { LayoutGrid, Users, LineChart, Radar, Target } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/dashboard", label: "Prospect Queue", icon: Users },
+  { href: "/campaign", label: "Campaign ROI", icon: Target },
   { href: "/analytics", label: "Performance", icon: LineChart },
 ];
 
@@ -57,6 +58,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className="ml-auto flex gap-3 text-sm">
             <Link href="/dashboard" className="text-ink-soft">Queue</Link>
+            <Link href="/campaign" className="text-ink-soft">Campaign</Link>
             <Link href="/analytics" className="text-ink-soft">Performance</Link>
           </nav>
         </header>
