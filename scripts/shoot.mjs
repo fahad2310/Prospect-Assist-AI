@@ -6,9 +6,9 @@ mkdirSync(OUT, { recursive: true });
 const base = "http://localhost:3000";
 
 const shots = [
-  { path: "/", name: "landing", full: true },
+  { path: "/", name: "landing", full: false },
   { path: "/dashboard", name: "dashboard", full: false },
-  { path: "/prospect/IDBI100000", name: "prospect", full: true },
+  { path: "/prospect/IDBI100009", name: "prospect", full: true },
   { path: "/analytics", name: "analytics", full: true },
 ];
 
